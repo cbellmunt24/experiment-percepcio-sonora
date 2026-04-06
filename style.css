@@ -1,0 +1,280 @@
+/* ==========================================================
+   Experiment de Percepció Sonora — Estils
+   ESMUC (Sonologia) · Carlos Bellmunt
+   ========================================================== */
+
+:root {
+    --primary: #2c5f8a;
+    --primary-dark: #1e4264;
+    --accent: #e8a838;
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --success: #2e7d32;
+    --error: #c62828;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Screens ---------- */
+
+.screen {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.4s ease;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    background: var(--card);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 3rem;
+    max-width: 640px;
+    width: 90%;
+    text-align: center;
+}
+
+/* ---------- Typography ---------- */
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 0.3rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+}
+
+.author {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+/* ---------- Instructions ---------- */
+
+.instructions-box {
+    text-align: left;
+    margin: 1.5rem 0;
+}
+
+.instructions-box h2 {
+    text-align: left;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.instructions-box p {
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+}
+
+.instructions-box ul {
+    margin: 0.6rem 0 1rem 1.4rem;
+    line-height: 1.7;
+}
+
+.warning-box {
+    background: #fff8e1;
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin: 0.3rem;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #d49730;
+}
+
+.btn-play {
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.1rem;
+    padding: 0.9rem 2.5rem;
+}
+
+.btn-play:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.btn-choice {
+    background: #e3edf5;
+    color: var(--primary);
+    font-size: 1.05rem;
+    padding: 0.85rem 2.2rem;
+    border: 2px solid var(--primary);
+}
+
+.btn-choice:hover:not(:disabled) {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ---------- Player area ---------- */
+
+.player-area {
+    margin: 1.5rem 0;
+}
+
+.player-status {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    min-height: 1.6rem;
+}
+
+.player-status.playing {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.response-buttons {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.progress-text {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    min-height: 2.6rem;
+}
+
+.feedback.correct {
+    background: #e8f5e9;
+    color: var(--success);
+}
+
+.feedback.incorrect {
+    background: #ffebee;
+    color: var(--error);
+}
+
+/* ---------- Form ---------- */
+
+.form-group {
+    text-align: left;
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+    border: 2px solid #d0d5dd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1.2rem;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .response-buttons {
+        flex-direction: column;
+    }
+}

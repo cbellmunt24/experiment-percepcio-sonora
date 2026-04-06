@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment de Percepció Sonora — ESMUC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     PANTALLA 0: BENVINGUDA
+     ============================================================ -->
+<section id="screen-welcome" class="screen active">
+    <div class="container">
+        <h1>Experiment de Percepció Sonora</h1>
+        <p class="subtitle">Treball de Psicoacústica — ESMUC (Sonologia)</p>
+        <p class="author">Carlos Bellmunt</p>
+
+        <div class="instructions-box">
+            <h2>Instruccions</h2>
+            <p>En aquest experiment escoltaràs <strong>parelles de sons</strong> i hauràs d'indicar
+               <strong>quin dels dos sona més fort</strong>.</p>
+            <ul>
+                <li>Cada prova presenta dos sons separats per un breu silenci.</li>
+                <li>Després de sentir-los, prem el botó del so que creguis que sonava més fort.</li>
+                <li>No hi ha respostes trampa: respon el que percebis.</li>
+                <li>L'experiment dura aproximadament <strong>10–15 minuts</strong>.</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ IMPORTANT:</strong> Tots els participants realitzaran l'experiment amb els mateixos
+                auriculars: <strong>Beyerdynamic DT 770 PRO (250 ohms)</strong>, en un entorn silenciós.
+                No utilitzis altaveus externs. El volum s'ajustarà a un nivell còmode
+                <strong>abans</strong> de començar i <strong>no es modificarà</strong> durant l'experiment.
+            </div>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary">Començar</button>
+    </div>
+</section>
+
+<!-- ============================================================
+     PANTALLA 1: FORMULARI DE PARTICIPANT
+     ============================================================ -->
+<section id="screen-form" class="screen">
+    <div class="container">
+        <h2>Dades del participant</h2>
+        <form id="participant-form">
+            <div class="form-group">
+                <label for="input-name">Nom</label>
+                <input type="text" id="input-name" required
+                       placeholder="Ex: Maria García">
+            </div>
+            <div class="form-group">
+                <label for="input-age">Edat</label>
+                <input type="number" id="input-age" min="10" max="110" required
+                       placeholder="Ex: 23">
+            </div>
+            <div class="form-group">
+                <label for="input-experience">Experiència musical</label>
+                <select id="input-experience" required>
+                    <option value="" disabled selected>Selecciona una opció</option>
+                    <option value="cap">Cap experiència</option>
+                    <option value="amateur">Amateur / hobby</option>
+                    <option value="estudiant">Estudiant de música</option>
+                    <option value="professional">Professional</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Continuar</button>
+        </form>
+    </div>
+</section>
+
+<!-- ============================================================
+     PANTALLA 2: CALIBRATGE DE VOLUM
+     ============================================================ -->
+<section id="screen-calibration" class="screen">
+    <div class="container">
+        <h2>Calibratge del volum</h2>
+        <p>Prem el botó per escoltar un so de referència. Ajusta el volum dels auriculars
+           fins que sigui <strong>còmode però clar</strong>. Un cop ajustat,
+           <strong>no canviïs el volum</strong> durant tot l'experiment.</p>
+
+        <button id="btn-calibrate" class="btn btn-secondary">🔊 Reproduir so de referència</button>
+        <br><br>
+        <button id="btn-calibrate-done" class="btn btn-primary" disabled>Volum ajustat — Continuar</button>
+    </div>
+</section>
+
+<!-- ============================================================
+     PANTALLA 3: FAMILIARITZACIÓ
+     ============================================================ -->
+<section id="screen-practice" class="screen">
+    <div class="container">
+        <h2>Fase de familiarització</h2>
+        <p>Ara faràs unes quantes proves de pràctica amb feedback.
+           Això et permetrà entendre el funcionament.</p>
+        <p id="practice-progress" class="progress-text">Prova 1 / 6</p>
+
+        <div id="practice-player" class="player-area">
+            <div class="player-status" id="practice-status">Prem "Reproduir" per escoltar els sons</div>
+            <button id="btn-practice-play" class="btn btn-play">▶ Reproduir</button>
+            <div class="response-buttons" id="practice-response" style="display:none;">
+                <button class="btn btn-choice" data-choice="1">Primer so</button>
+                <button class="btn btn-choice" data-choice="2">Segon so</button>
+            </div>
+            <div id="practice-feedback" class="feedback"></div>
+        </div>
+
+        <button id="btn-start-experiment" class="btn btn-primary" style="display:none;">
+            Començar l'experiment
+        </button>
+    </div>
+</section>
+
+<!-- ============================================================
+     PANTALLA 4: EXPERIMENT PRINCIPAL
+     ============================================================ -->
+<section id="screen-experiment" class="screen">
+    <div class="container">
+        <h2>Experiment</h2>
+        <p id="experiment-progress" class="progress-text">Prova 1 / 48</p>
+
+        <div class="player-area">
+            <div class="player-status" id="experiment-status">Prem "Reproduir" per escoltar els sons</div>
+            <button id="btn-experiment-play" class="btn btn-play">▶ Reproduir</button>
+            <div class="response-buttons" id="experiment-response" style="display:none;">
+                <button class="btn btn-choice" data-choice="1">Primer so</button>
+                <button class="btn btn-choice" data-choice="2">Segon so</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     PANTALLA 5: FI
+     ============================================================ -->
+<section id="screen-end" class="screen">
+    <div class="container">
+        <h2>Gràcies!</h2>
+        <p>Has completat l'experiment correctament.</p>
+        <p id="end-message">Les dades s'han enviat correctament. ✓</p>
+        <p class="author">Experiment de Psicoacústica — ESMUC (Sonologia)<br>Carlos Bellmunt</p>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
